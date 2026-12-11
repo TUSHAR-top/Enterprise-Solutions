@@ -2,6 +2,20 @@
 
 **ClientBrief AI** is an autonomous, multi-agent client briefing platform designed for enterprise account teams, consulting practices, and executive leadership. It ingests unstructured client documents into a local vector store, orchestrates a three-agent reasoning pipeline with live Server-Sent Events (SSE) tracing, enforces strict claim-level grounding and role-based access control (RBAC), and dynamically binds validated insights into a styled corporate OpenXML (`.docx`) briefing document.
 
+**Live Deployed App (Mock Mode):** [https://clientbriefingdrafter.onrender.com](https://clientbriefingdrafter.onrender.com)
+
+---
+
+## Live Demo & Screenshots
+
+Explore the deployed application running in **Mock Mode** at [https://clientbriefingdrafter.onrender.com](https://clientbriefingdrafter.onrender.com):
+
+### Application Workspace
+![ClientBrief AI Workspace (Mock Mode)](docs/ClientBriefing.jpg)
+
+### Multi-Agent Reasoning Pipeline & Brief Generation
+![ClientBrief AI Multi-Agent Pipeline (Mock Mode)](docs/ClientBriefing%20Multi%20Agent.jpg)
+
 ---
 
 ## Problem Statement
