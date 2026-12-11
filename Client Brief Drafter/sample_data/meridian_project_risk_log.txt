@@ -1,0 +1,25 @@
+# Meridian Logistics Global — Project Atlas Risk & Issue Log
+Client: Meridian Logistics Global
+Document Type: Risk Register
+Classification: Confidential
+Owner: Marcus Thorne (VP Delivery)
+Last Updated: 2026-02-04
+
+## Risk R-101: EU Customs API Integration Delay (SEVERITY: HIGH)
+- **Description:** The Rotterdam and Hamburg port authority customs APIs are undergoing mandatory schema changes (ICS2 Release 3). Current middleware connectors fail validation under peak load (>1,200 manifests/hour).
+- **Business Impact:** Potential 18–36 hour freight clearance delays during Q3 cutover, risking SLA penalties of $250K/week under Tier-1 pharmaceutical cold-chain contracts.
+- **Mitigation Status:** Engineering sprint allocated; requires urgent architecture review and load-testing sign-off before May 15.
+
+## Risk R-102: Legacy Data Hygiene in APAC Cold-Storage Acquisition (SEVERITY: HIGH)
+- **Description:** Recently acquired FreshLink APAC operates three disconnected warehouse management systems (WMS) with inconsistent SKU taxonomy and 14% missing temperature-compliance audit logs.
+- **Business Impact:** Blocks ISO 27001 and GxP compliance sign-off, delaying $4.2M in upsell revenue from biotech shippers.
+- **Mitigation Status:** Automated data-reconciliation pipeline proposed; awaiting client sponsor approval.
+
+## Risk R-103: Key Stakeholder Attrition & Change Fatigue (SEVERITY: MEDIUM)
+- **Description:** Two senior supply-chain directors in EMEA departed in January 2026. Remaining regional leads report change fatigue ahead of the S/4HANA cutover.
+- **Business Impact:** Slower UAT sign-offs and risk of scope creep during Q2 workshops.
+- **Mitigation Status:** Dedicated change-management lead requested for executive steering committee.
+
+## Risk R-104: Cloud Egress Cost Overruns (SEVERITY: LOW)
+- **Description:** Real-time IoT telemetry ingestion is generating 2.3x projected data volume, adding ~$38K/month in unbudgeted cloud egress and storage fees.
+- **Mitigation Status:** Edge-filtering compression firmware scheduled for OTA rollout in March 2026.
