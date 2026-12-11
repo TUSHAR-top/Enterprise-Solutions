@@ -18,7 +18,7 @@ Enterprise account teams spend hours manually synthesizing quarterly business re
 
 ## Architecture
 
-![ClientBrief AI Architecture](docs/Architecture Diagram.png)
+![ClientBrief AI Architecture](docs/Architecture%20Diagram.png)
 
 <details>
 <summary>Interactive Mermaid Architecture Diagram</summary>
