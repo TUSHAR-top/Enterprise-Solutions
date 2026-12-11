@@ -18,6 +18,11 @@ Enterprise account teams spend hours manually synthesizing quarterly business re
 
 ## Architecture
 
+![ClientBrief AI Architecture](docs/Architecture Diagram.png)
+
+<details>
+<summary>Interactive Mermaid Architecture Diagram</summary>
+
 ```mermaid
 flowchart LR
     U[React + Tailwind UI] -->|X-User-Role + SSE| API[FastAPI + RBAC Middleware]
@@ -35,6 +40,8 @@ flowchart LR
     G -->|OpenXML Binding| DOCX[python-docx + lxml Assembler]
     DOCX -->|One-Click Download| U
 ```
+
+</details>
 
 ---
 
