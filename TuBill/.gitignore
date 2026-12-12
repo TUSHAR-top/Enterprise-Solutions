@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+frontend/dist/
+frontend/.angular/
+backend/dist/
+backend/.wrangler/
+*.tsbuildinfo
+
+# Environment & Secrets (NEVER commit secrets)
+.env
+.env.local
+.env.*.local
+.dev.vars
+backend/.dev.vars
+*.pem
+*.key
+*service-account*.json
+firebase-adminsdk*.json
+
+# Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Test coverage
+coverage/

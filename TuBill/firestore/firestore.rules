@@ -1,0 +1,101 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isBusinessMember(businessId) {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/businessMembers/$(businessId + '_' + request.auth.uid)) &&
+        get(/databases/$(database)/documents/businessMembers/$(businessId + '_' + request.auth.uid)).data.active == true;
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // User profiles
+    match /users/{uid} {
+      allow read, create, update: if isOwner(uid);
+    }
+
+    // Businesses: members can read; trusted backend handles creation/critical updates
+    match /businesses/{businessId} {
+      allow read: if isBusinessMember(businessId);
+      allow write: if false;
+    }
+
+    // Memberships: user can read own memberships; writes via backend only
+    match /businessMembers/{memberId} {
+      allow read: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow write: if false;
+    }
+
+    // Catalog, Customers, Suppliers: members can read; backend enforces validation & writes
+    match /categories/{docId} {
+      allow read: if isBusinessMember(resource.data.businessId);
+      allow write: if false;
+    }
+
+    match /products/{docId} {
+      allow read: if isBusinessMember(resource.data.businessId);
+      allow write: if false;
+    }
+
+    match /customers/{docId} {
+      allow read: if isBusinessMember(resource.data.businessId);
+      allow write: if false;
+    }
+
+    match /suppliers/{docId} {
+      allow read: if isBusinessMember(resource.data.businessId);
+      allow write: if false;
+    }
+
+    // Sensitive financial & inventory collections: read-only for members, backend-only writes
+    match /stockBalances/{docId} {
+      allow read: if isBusinessMember(resource.data.businessId);
+      allow write: if false;
+    }
+
+    match /inventoryMovements/{docId} {
+      allow read: if isBusinessMember(resource.data.businessId);
+      allow write: if false;
+    }
+
+    match /invoiceCounters/{docId} {
+      allow read, write: if false;
+    }
+
+    match /invoices/{docId} {
+      allow read: if isBusinessMember(resource.data.businessId);
+      allow write: if false;
+    }
+
+    match /purchases/{docId} {
+      allow read: if isBusinessMember(resource.data.businessId);
+      allow write: if false;
+    }
+
+    match /payments/{docId} {
+      allow read: if isBusinessMember(resource.data.businessId);
+      allow write: if false;
+    }
+
+    match /expenses/{docId} {
+      allow read: if isBusinessMember(resource.data.businessId);
+      allow write: if false;
+    }
+
+    match /auditLogs/{docId} {
+      allow read: if isBusinessMember(resource.data.businessId);
+      allow write: if false;
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "TuBill — Smart Billing. Simple Business.",
+  "short_name": "TuBill",
+  "description": "GST Billing, Invoicing & Inventory Management for Indian Businesses",
+  "theme_color": "#1e40af",
+  "background_color": "#f8fafc",
+  "display": "standalone",
+  "scope": "./",
+  "start_url": "./",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

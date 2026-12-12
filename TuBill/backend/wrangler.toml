@@ -1,0 +1,9 @@
+name = "tubill-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+
+[vars]
+ENVIRONMENT = "production"
+# Set DEV_MODE = "false" in production; configure secrets via `wrangler secret put`
+DEV_MODE = "false"
+CORS_ORIGIN = "*"
